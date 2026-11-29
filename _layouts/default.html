@@ -4,9 +4,9 @@ layout: compress
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: "en-US" }}">
 
-  {% include head.html %}
+  {% include head.html home=true %}
 
-  <body class="site">
+  <body class="site home-page">
 
     {% if site.google_tag_manager %}
 
@@ -19,12 +19,12 @@ layout: compress
 
     {% include header.html %}
 
-    <div class="hero lazyload" data-bg="{{ site.url }}{{ site.baseurl }}/assets/img/{{ site.hero_img }}">
+    <main class="hero lazyload" data-bg="{{ site.url }}{{ site.baseurl }}/assets/img/{{ site.hero_img }}">
       <div class="hero__wrap">
         <h1 class="hero__title">{{ site.title | escape }}</h1>
         <p class="hero__meta">{{ site.description }}</p>
       </div>
-    </div>
+    </main>
 
 
     {% include footer.html %}
