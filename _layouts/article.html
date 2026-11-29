@@ -1,0 +1,23 @@
+---
+layout: compress
+---
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en-US' }}">
+  {% include head.html article=true %}
+  <body class="site reading-page">
+    {% include header.html %}
+    <main class="site__content blog-article">
+      <nav class="article-contents" aria-label="Contents" hidden>
+        <details>
+          <summary>Contents</summary>
+          <ol></ol>
+        </details>
+      </nav>
+      <article class="blog-article__content">
+        <h1>{{ page.title | escape }}</h1>
+        {{ content }}
+      </article>
+    </main>
+    {% include footer.html %}
+  </body>
+</html>

@@ -6,7 +6,7 @@ layout: compress
 
 {% include head.html %}
 
-<body class="site">
+<body class="site reading-page">
 
 {% include header.html %}
 <header class="container-toggle" id="container-toggle">
@@ -50,7 +50,7 @@ layout: compress
                 {% elsif i.icon %}
                   <img src="{{ site.baseurl }}{{ i.icon }}" class="custom-icon" alt="{{ i.name }} Icon">
                 {% endif %}
-                <a class="children-nav" href="{{ i.permalink | relative_url }}">{{ i.name }}</a>
+                <a class="children-nav" href="{{ i.permalink | relative_url }}"{% if i.permalink == page.url %} aria-current="page"{% endif %}>{{ i.name }}</a>
               </li>
             {% endif %}
           {% endfor %}

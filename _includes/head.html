@@ -55,6 +55,10 @@
   {% if page_section == '/blog/' %}
     <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
   {% endif %}
+  {% if include.article %}
+    <link rel="stylesheet" href="{{ '/assets/css/article.css' | relative_url }}">
+    <script src="{{ '/assets/js/article.js' | relative_url }}" defer></script>
+  {% endif %}
   <noscript><link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}"></noscript>
   <script type="text/javascript">
    {% include loadCss.js %}

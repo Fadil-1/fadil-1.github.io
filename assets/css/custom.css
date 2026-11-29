@@ -1319,3 +1319,102 @@ body {
 .math-code-block p:last-child {
   margin-bottom: 0;
 }
+
+html:has(> body.reading-page),
+body.reading-page {
+  overflow-x: clip;
+}
+
+.header__link::after {
+  background-color: #888;
+}
+
+.header a {
+  color: #f4f4f4;
+}
+
+.header a:hover {
+  color: #ddd;
+}
+
+.header__link:focus-visible {
+  outline: 2px solid #aaa;
+  outline-offset: -4px;
+}
+
+.container-main.cpu-page .children-nav {
+  color: #4a4a4a;
+}
+
+.container-main.cpu-page .name-item:hover {
+  background-color: #f5f5f5;
+}
+
+.container-main.cpu-page .name-item:hover .children-nav {
+  color: #222;
+  font-weight: inherit;
+}
+
+.container-main.cpu-page .name-item:has(.children-nav[aria-current="page"]) {
+  background-color: #ededed;
+  box-shadow: inset 3px 0 #888;
+}
+
+.container-main.cpu-page .children-nav:hover,
+.container-main.cpu-page .children-nav[aria-current="page"] {
+  color: #222;
+  background-color: transparent;
+}
+
+.container-main.cpu-page .name-item:has(.children-nav:focus-visible) {
+  outline: 2px solid #777;
+  outline-offset: 3px;
+}
+
+.container-main.cpu-page .children-nav:focus-visible {
+  outline: none;
+}
+
+.article-contents,
+.container-main.cpu-page .sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: #aaa transparent;
+  scrollbar-gutter: stable;
+}
+
+@media (hover: hover) {
+  .article-contents,
+  .container-main.cpu-page .sidebar {
+    scrollbar-color: transparent transparent;
+  }
+
+  .article-contents:hover,
+  .article-contents:focus-within,
+  .container-main.cpu-page .sidebar:hover,
+  .container-main.cpu-page .sidebar:focus-within {
+    scrollbar-color: #aaa transparent;
+  }
+
+  .article-contents::-webkit-scrollbar,
+  .container-main.cpu-page .sidebar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .article-contents::-webkit-scrollbar-track,
+  .container-main.cpu-page .sidebar::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  .article-contents::-webkit-scrollbar-thumb,
+  .container-main.cpu-page .sidebar::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 6px;
+  }
+
+  .article-contents:hover::-webkit-scrollbar-thumb,
+  .article-contents:focus-within::-webkit-scrollbar-thumb,
+  .container-main.cpu-page .sidebar:hover::-webkit-scrollbar-thumb,
+  .container-main.cpu-page .sidebar:focus-within::-webkit-scrollbar-thumb {
+    background-color: #aaa;
+  }
+}
