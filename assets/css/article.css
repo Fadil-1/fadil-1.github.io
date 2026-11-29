@@ -21,6 +21,32 @@
   margin-bottom: 1rem;
 }
 
+.blog-article__metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 28px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgb(70, 70, 70);
+}
+
+.blog-article__metadata-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.blog-article__metadata-label {
+  font-weight: 700;
+}
+
+.blog-article__metadata-separator {
+  color: rgb(140, 140, 140);
+}
+
 .blog-article__content img,
 .blog-article__image-link {
   display: block;
