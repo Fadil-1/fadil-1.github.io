@@ -11,7 +11,7 @@
         <div class="container header__links-wrapper">
           {% assign page_section = page.url | slice: 0, 6 %}
           {% assign active_section = page.url %}
-          {% if page.layout == '8-bit_breadboard_CPU' or page.url == '/projects/' %}
+          {% if page.layout == '8-bit_breadboard_CPU' or page.layout == 'nibtrac' or page.url == '/projects/' %}
             {% assign active_section = '/projects/' %}
           {% elsif page_section == '/blog/' %}
             {% assign active_section = '/blog/' %}

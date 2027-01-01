@@ -57,7 +57,7 @@ layout: compress
             {% assign show_card = false %}
             {% if post.category == "parent" %}
               {% if page.url == '/projects/' %}
-                {% if post.similar == '8-bit_breadboard_CPU' %}{% assign show_card = true %}{% endif %}
+                {% if post.similar == '8-bit_breadboard_CPU' or post.similar == 'nibtrac' %}{% assign show_card = true %}{% endif %}
               {% elsif page.url == '/blog/' %}
                 {% if post.layout == 'article' %}{% assign show_card = true %}{% endif %}
               {% endif %}

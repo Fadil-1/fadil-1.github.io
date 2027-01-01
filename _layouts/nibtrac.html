@@ -1,0 +1,299 @@
+---
+layout: compress
+---
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en-US" }}">
+
+{% capture page_head %}{% include head.html %}{% endcapture %}
+{{ page_head | remove: '</head>' }}
+<style>
+  .nibtrac-modules-note { padding: .65em .5em; color: #666; font-size: 14px; line-height: 1.45; list-style: none; }
+  #sidebar .nibtrac-modules-note a { color: #0657b9; text-decoration: underline !important; text-underline-offset: .12em; }
+  .cpu-page .nibtrac-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cpu-page .nibtrac-nav .name-item {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cpu-page .nibtrac-nav .children-nav {
+    display: grid;
+    grid-template-columns: 1.5em minmax(0, 1fr);
+    align-items: center;
+    gap: .55em;
+    margin: 0;
+    padding: .45em .5em;
+    font-size: 18px;
+    line-height: 1.32;
+    text-wrap: pretty;
+    text-decoration: none;
+  }
+  .nibtrac-nav .chapter-icon {
+    display: grid;
+    place-items: center;
+    font-size: 1.1em;
+    line-height: 1;
+  }
+  .nibtrac-nav .chapter-icon img {
+    width: 1.26em;
+    height: 1.26em;
+    object-fit: contain;
+  }
+  .nibtrac-nav img[src$="/waveform.gif"] {
+    width: 1.4em;
+    height: 1.4em;
+    filter: brightness(.56) contrast(9);
+  }
+  #content .nibtrac-article h2, #content .nibtrac-article h3 {
+    margin: 1.55em 0 .55em;
+    scroll-margin-top: 5rem;
+  }
+  #content .nibtrac-article figure {
+    margin: 1.5em auto;
+    scroll-margin-top: 5rem;
+  }
+  #content .nibtrac-article figure img {
+    display: block;
+    margin: 0 auto;
+  }
+  #content .nibtrac-article figcaption, #content .nibtrac-article .table-caption {
+    margin: .7em 0 0;
+    color: #494949;
+    text-align: center;
+    font-size: .88em;
+    line-height: 1.45;
+  }
+  #content .nibtrac-article .table-caption { margin-bottom: 1.6em; }
+  #content .nibtrac-article table {
+    margin: 1.25em 0 0;
+    scroll-margin-top: 5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  #content .nibtrac-article table :is(th, td) {
+    padding: .5em .4em;
+    border: 1px solid #ccc;
+  }
+  #content .nibtrac-article table th { background: #f4f4f4; }
+  #content .nibtrac-article p code {
+    white-space: nowrap;
+    font-size: .92em;
+    color: #222;
+    background: #f4f4f4;
+    padding: .05em .2em;
+  }
+  #content .nibtrac-article table code {
+    white-space: nowrap;
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    font-size: 1em;
+    overflow-wrap: normal;
+  }
+  #content .nibtrac-article :is(th, td) { word-break: normal; }
+  #content .nibtrac-article pre { color: #222; background: #f6f6f6; line-height: 1.5; }
+  #content .nibtrac-article pre code { white-space: pre; color: inherit; }
+  @media (max-width: 560px) {
+    #content .nibtrac-article h1 { font-size: 1.75em; }
+    #content .nibtrac-article table { font-size: clamp(13px, 3.95vw, 16px); }
+    #content .nibtrac-article table :is(th, td) { padding: .5em .16em; }
+    #content .nibtrac-article pre { font-size: clamp(12px, 3.7vw, 15px); padding: .75em .45em; }
+  }
+</style>
+</head>
+
+<body class="site reading-page">
+
+{% include header.html %}
+<header class="container-toggle" id="container-toggle">
+  <button id="myButton" class="my-button toggle" aria-label="Nibtrac modules">
+    <span id="toggleButton" class="toggle-button">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </span>
+  </button>
+</header>
+<br>
+<br>
+
+<div class="container-main cpu-page">
+  <nav id="sidebar" class="sidebar" aria-label="Nibtrac chapters">
+    <ul class="underline-flex nibtrac-nav">
+      {% for items in site.posts %}
+        {% if items.similar == "nibtrac" and items.category == "parent" %}
+          {% for i in items.parent_nav %}
+            {% if i.type == 'line' %}
+              <li class="category-line"></li>
+            {% elsif i.type == 'space' %}
+              <li class="category-space"></li>
+            {% elsif i.category %}
+              <li class="category-item">
+                {% if i.small_icon %}
+                  <img src="{{ site.baseurl }}{{ i.small_icon }}" class="small-custom-icon" alt="{{ i.category }} Icon">
+                {% elsif i.icon %}
+                  <img src="{{ site.baseurl }}{{ i.icon }}" class="custom-icon" alt="{{ i.category }} Icon">
+                {% endif %}
+                {{ i.category }}
+              </li>
+            {% else %}
+              <li class="name-item">
+                <a class="children-nav" href="{{ i.permalink | relative_url }}"{% if i.permalink == page.url %} aria-current="page"{% endif %}>
+                  <span class="chapter-icon" aria-hidden="true">
+                    {% if i.icon or i.small_icon %}
+                      <img src="{{ i.icon | default: i.small_icon | relative_url }}" width="24" height="24" alt="">
+                    {% else %}
+                      {{ i.emoji }}
+                    {% endif %}
+                  </span>
+                  <span>{{ i.name | replace: "Flip-Flops", "Flip&#8209;Flops" }}</span>
+                </a>
+              </li>
+            {% endif %}
+          {% endfor %}
+          <li class="nibtrac-modules-note">I'll add more articles about the individual modules as I cover them on <a href="{{ site.youtube | escape }}">my YouTube channel</a>.</li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <div id="content" class="content">
+    <article class="nibtrac-article{% if page.project_overview %} nibtrac-overview{% endif %}">
+      <div class="content-container">
+        {% if page.date_child or page.last_updated %}
+          <div class="cpu-post-metadata">
+            {% if page.date_child %}
+              <span class="cpu-post-metadata__item">
+                <i class="fas fa-calendar-alt"></i>
+                <span class="cpu-post-metadata__label">Posted:</span>
+                <time>{{ page.date_child }}</time>
+              </span>
+            {% endif %}
+
+            {% if page.date_child and page.last_updated %}
+              <span class="cpu-post-metadata__separator">|</span>
+            {% endif %}
+
+            {% if page.last_updated %}
+              <span class="cpu-post-metadata__item">
+                <i class="fas fa-pen"></i>
+                <span class="cpu-post-metadata__label">Last updated:</span>
+                <time>{{ page.last_updated }}</time>
+              </span>
+            {% endif %}
+          </div>
+        {% endif %}
+        {{ content }}
+        {% assign cpu_previous_name = "" %}
+        {% assign cpu_previous_permalink = "" %}
+        {% assign cpu_next_name = "" %}
+        {% assign cpu_next_permalink = "" %}
+        {% assign previous_cpu_name = "" %}
+        {% assign previous_cpu_permalink = "" %}
+        {% assign found_current_cpu_page = false %}
+
+        {% for items in site.posts %}
+          {% if items.similar == "nibtrac" and items.category == "parent" %}
+            {% for i in items.parent_nav %}
+              {% unless i.type == 'line' or i.type == 'space' or i.category %}
+                {% if found_current_cpu_page and cpu_next_name == "" %}
+                  {% assign cpu_next_name = i.name %}
+                  {% assign cpu_next_permalink = i.permalink %}
+                {% endif %}
+
+                {% if i.permalink == page.url %}
+                  {% assign cpu_previous_name = previous_cpu_name %}
+                  {% assign cpu_previous_permalink = previous_cpu_permalink %}
+                  {% assign found_current_cpu_page = true %}
+                {% endif %}
+
+                {% assign previous_cpu_name = i.name %}
+                {% assign previous_cpu_permalink = i.permalink %}
+              {% endunless %}
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+
+        {% if cpu_previous_name != "" or cpu_next_name != "" %}
+          <nav class="cpu-post-nav" aria-label="Nibtrac module navigation">
+            {% if cpu_previous_name != "" %}
+              <a class="cpu-post-nav__link cpu-post-nav__link--previous" href="{{ cpu_previous_permalink | relative_url }}">
+                <span class="cpu-post-nav__direction">Previous Post</span>
+                <span class="cpu-post-nav__title">‹ {{ cpu_previous_name }}</span>
+              </a>
+            {% endif %}
+
+            {% if cpu_next_name != "" %}
+              <a class="cpu-post-nav__link cpu-post-nav__link--next" href="{{ cpu_next_permalink | relative_url }}">
+                <span class="cpu-post-nav__direction">Next Post</span>
+                <span class="cpu-post-nav__title">{{ cpu_next_name }} ›</span>
+              </a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      </div>
+      <p><a href="{{ '/projects/' | relative_url }}">Back to Projects</a></p>
+      <h4>
+        <a style="color: rgb(90, 90, 90);" href="#">back to top</a>
+      </h4>
+    </article>
+  </div>
+</div>
+
+{% include footer.html %}
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const menuButton = document.getElementById('myButton');
+  const toggleButton = document.getElementById('toggleButton');
+
+  menuButton.setAttribute('aria-controls', 'sidebar');
+  menuButton.setAttribute('aria-expanded', 'false');
+
+  function openCpuSidebar() {
+    sidebar.classList.add('sidebarshow');
+    toggleButton.classList.add('active');
+    menuButton.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeCpuSidebar() {
+    sidebar.classList.remove('sidebarshow');
+    toggleButton.classList.remove('active');
+    toggleButton.classList.remove('toggle');
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
+
+  function isCpuSidebarOpen() {
+    return sidebar.classList.contains('sidebarshow');
+  }
+
+  menuButton.addEventListener('click', function(event) {
+    event.stopPropagation();
+
+    if (isCpuSidebarOpen()) {
+      closeCpuSidebar();
+    } else {
+      openCpuSidebar();
+    }
+  });
+
+  document.addEventListener('click', function(event) {
+    const clickedInsideSidebar = sidebar.contains(event.target);
+    const clickedMenuButton = menuButton.contains(event.target);
+
+    if (isCpuSidebarOpen() && !clickedInsideSidebar && !clickedMenuButton) {
+      closeCpuSidebar();
+    }
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && isCpuSidebarOpen()) {
+      closeCpuSidebar();
+    }
+  });
+</script>
+</body>
+</html>

@@ -21,7 +21,7 @@
       <h2>{{ post.title | strip_html | truncate: 50 }}</h2>
       {% assign date_format = site.sleek.date_format | default: "%b %-d, %Y" %}
       <span class="post-card__meta">
-        <i class="fas fa-calendar-alt"></i> <time>{{ post.date | date: date_format }}</time>
+        <i class="fas fa-calendar-alt"></i> <time>{% if post.card_date %}{{ post.card_date }}{% else %}{{ post.date | date: date_format }}{% endif %}</time>
       </span>
     </div>
     {% assign card_summary = post.summary | strip_html | strip %}
