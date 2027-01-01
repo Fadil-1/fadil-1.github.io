@@ -7,7 +7,7 @@ layout: compress
   {% include head.html %}
 
   {% assign blog_index = false %}
-  {% if page.url == '/blog/' %}
+  {% if page.url == '/blog/' or page.url == '/projects/' %}
     {% assign blog_index = true %}
   {% endif %}
   <body class="site{% if blog_index %} blog-page{% endif %}">
@@ -54,7 +54,15 @@ layout: compress
           <div class="post-list" itemscope="" itemtype="http://schema.org/Blog">
 
             {% for post in site.posts %}
+            {% assign show_card = false %}
             {% if post.category == "parent" %}
+              {% if page.url == '/projects/' %}
+                {% if post.similar == '8-bit_breadboard_CPU' %}{% assign show_card = true %}{% endif %}
+              {% elsif page.url == '/blog/' %}
+                {% if post.layout == 'article' %}{% assign show_card = true %}{% endif %}
+              {% endif %}
+            {% endif %}
+            {% if show_card %}
               {% include card.html %}
             {% endif %}
             {% endfor %}

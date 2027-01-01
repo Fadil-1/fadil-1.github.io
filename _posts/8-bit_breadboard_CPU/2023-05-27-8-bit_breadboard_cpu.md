@@ -1,5 +1,7 @@
 ---
-layout: 8-bit_breadboard_CPU
+layout: project-redirect
+redirect_to: /projects/8-bit_breadboard_CPU/overview/
+sitemap: false
 title: "F8-BB: 8-bit Breadboard CPU"
 featured-img: 8-bit_bb_cpu.jpg
 mathjax: true
@@ -12,68 +14,68 @@ permalink: /blog/8-bit_breadboard_CPU/overview/
 summary: Enhanced version of Ben Eater's 8-bit breadboard computer. 
 parent_nav:
   - name: 🤔 Overview
-    permalink: /blog/8-bit_breadboard_CPU/overview/
+    permalink: /projects/8-bit_breadboard_CPU/overview/
   - name: Nomenclature
     icon: /assets/img/icons/posts/krename.png 
-    permalink: /blog/8-bit_breadboard_CPU/nomenclature/
+    permalink: /projects/8-bit_breadboard_CPU/nomenclature/
   - name: " ⛰️\u00A0\u00A0Basics"
-    permalink: /blog/8-bit_breadboard_CPU/basics/
+    permalink: /projects/8-bit_breadboard_CPU/basics/
   - type: space
   - type: line
   - category: "Clock"
     small_icon: /assets/img/icons/posts/waveform.gif
   - name: "\u00A0\u00A0\u00A0\u00A0Debugging Clock"
-    permalink: /blog/8-bit_breadboard_CPU/debugging_clock/
+    permalink: /projects/8-bit_breadboard_CPU/debugging_clock/
   - name: "\u00A0\u00A0\u00A0\u00A0Permanent Clock"
-    permalink: /blog/8-bit_breadboard_CPU/permanent_clock/
+    permalink: /projects/8-bit_breadboard_CPU/permanent_clock/
   - type: space
   - name: Buses & GP Regs
     icon: /assets/img/icons/posts/bus.gif
-    permalink: /blog/8-bit_breadboard_CPU/buses_&_gprs/
+    permalink: /projects/8-bit_breadboard_CPU/buses_&_gprs/
   - type: space
   - type: line
   - category: ➗ ALU
   - name: "\u00A0\u00A0\u00A0\u00A0ALU Primer"
-    permalink: /blog/8-bit_breadboard_CPU/alu_primer/
+    permalink: /projects/8-bit_breadboard_CPU/alu_primer/
   - name: "\u00A0\u00A0\u00A0\u00A0ALU & Flags"
-    permalink: /blog/8-bit_breadboard_CPU/alu_&_flags/
+    permalink: /projects/8-bit_breadboard_CPU/alu_&_flags/
   - type: line
   - category: Memory
     icon: /assets/img/icons/posts/RAM.png
   - name: "\u00A0\u00A0\u00A0\u00A0RAM & ROM Primer"
-    permalink: /blog/8-bit_breadboard_CPU/ram_&_rom_primer/
+    permalink: /projects/8-bit_breadboard_CPU/ram_&_rom_primer/
   - name: "\u00A0\u00A0\u00A0\u00A0RAM & BR Register"
-    permalink: /blog/8-bit_breadboard_CPU/ram_&_transfer_register/
+    permalink: /projects/8-bit_breadboard_CPU/ram_&_transfer_register/
   - type: space
   - name: EPROM Programmer
     icon: /assets/img/icons/posts/rom.png
-    permalink: /blog/8-bit_breadboard_CPU/eprom_programmer/
+    permalink: /projects/8-bit_breadboard_CPU/eprom_programmer/
   - name: Numerical Display
     icon: /assets/img/icons/posts/segmented_display.png
-    permalink: /blog/8-bit_breadboard_CPU/numerical_display/
+    permalink: /projects/8-bit_breadboard_CPU/numerical_display/
   - name: "\u00A0 ↕️ \u00A0PC & Stack Pointer"
-    permalink: /blog/8-bit_breadboard_CPU/pc_&_sp/
+    permalink: /projects/8-bit_breadboard_CPU/pc_&_sp/
   - type: line
   - category: Control
     icon: /assets/img/icons/posts/cu.png
   - name: "\u00A0\u00A0\u00A0\u00A0Control Unit & IR"
-    permalink: /blog/8-bit_breadboard_CPU/cu_&_ir/
+    permalink: /projects/8-bit_breadboard_CPU/cu_&_ir/
   - name: "\u00A0\u00A0\u00A0\u00A0Assembly"
-    permalink: /blog/8-bit_breadboard_CPU/assembly/
+    permalink: /projects/8-bit_breadboard_CPU/assembly/
   - name: "\u00A0\u00A0\u00A0\u00A0Microcode Generator"
-    permalink: /blog/8-bit_breadboard_CPU/microcode_generator/
+    permalink: /projects/8-bit_breadboard_CPU/microcode_generator/
   - name: "\u00A0\u00A0\u00A0\u00A0Instructions"
-    permalink: /blog/8-bit_breadboard_CPU/instructions/
+    permalink: /projects/8-bit_breadboard_CPU/instructions/
   - name: "\u00A0⚫ \u00A0OLED"
-    permalink: /blog/8-bit_breadboard_CPU/oled_display/
+    permalink: /projects/8-bit_breadboard_CPU/oled_display/
   - type: space
   - type: line
   - category: "🕵️ SPI and SD Card"
   - name: "\u00A0\u00A0\u00A0\u00A0SPI & SD Primer"
-    permalink: /blog/8-bit_breadboard_CPU/spi_sd_primer/
+    permalink: /projects/8-bit_breadboard_CPU/spi_sd_primer/
   - name: "\u00A0\u00A0\u00A0\u00A0SPI & Port Selector"
-    permalink: /blog/8-bit_breadboard_CPU/spi_and_port_selector_modules/
+    permalink: /projects/8-bit_breadboard_CPU/spi_and_port_selector_modules/
   - name: "\u00A0\u00A0\u00A0\u00A0SD Bootstrap"
-    permalink: /blog/8-bit_breadboard_CPU/sd_bootstrap/
+    permalink: /projects/8-bit_breadboard_CPU/sd_bootstrap/
   - type: space
 ---

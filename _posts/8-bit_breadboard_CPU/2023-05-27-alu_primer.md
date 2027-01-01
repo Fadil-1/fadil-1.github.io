@@ -7,7 +7,7 @@ date_child: "May 27, 2023"
 last_updated: "April 28, 2026"
 category: children
 parent: 8-bit_breadboard_CPU
-permalink: /blog/8-bit_breadboard_CPU/alu_primer/ 
+permalink: /projects/8-bit_breadboard_CPU/alu_primer/
 ---
 # ALU Primer
 
@@ -150,7 +150,7 @@ Going back to the two previous addition examples; a full adder would handle them
 
 Subtraction can be a bit more complex than addition. At its core, the representation of a number, whether in decimal, binary, or hex, serves as an abstraction of an actual quantity. For instance, representing four apples in words can be done as "4 apples", "0b100 apples", or "0x4 apples". Regardless of how we represent/write it, in reality, we still refer to 🍏🍏🍏🍏.
 
-As mentioned in the <a href="{{ site.baseurl }}{% link _posts/8-bit_breadboard_CPU/2023-05-27-basics.md %}#the-binarybase-2-number-system-and-why-using-it" target="_blank">*Basic Definitions And References*</a>, binary is the language of computers, not necessarily because it is the best numerical system, but because it mirrors the inherent ON/OFF nature of transistors, the fundamental components of digital electronics.
+As mentioned in the <a href="{{ site.baseurl }}{% link _posts/8-bit_breadboard_CPU/2023-05-27-basics.md %}#the-binarybase-2-number-system-and-why-use-it" target="_blank">*Basic Definitions And References*</a>, binary is the language of computers, not necessarily because it is the best numerical system, but because it mirrors the inherent ON/OFF nature of transistors, the fundamental components of digital electronics.
 
 Computers "speak" binary because their basic hardware operates in binary.
 

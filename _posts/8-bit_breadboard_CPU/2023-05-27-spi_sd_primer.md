@@ -7,7 +7,7 @@ date_child: "May 2, 2026"
 last_updated: "November 21, 2026"
 category: children
 parent: 8-bit_breadboard_CPU
-permalink: /blog/8-bit_breadboard_CPU/spi_sd_primer/
+permalink: /projects/8-bit_breadboard_CPU/spi_sd_primer/
 ---
 
 # SPI & SD Primer

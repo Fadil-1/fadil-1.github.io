@@ -7,7 +7,7 @@ date_child: "May 2, 2026"
 last_updated: "May 6, 2026"
 category: children
 parent: 8-bit_breadboard_CPU
-permalink: /blog/8-bit_breadboard_CPU/spi_and_port_selector_modules/
+permalink: /projects/8-bit_breadboard_CPU/spi_and_port_selector_modules/
 ---
 
 # SPI and Port Selector Modules

@@ -7,7 +7,7 @@ date_child: "May 27, 2023"
 last_updated: "May 6, 2026"
 category: children
 parent: 8-bit_breadboard_CPU
-permalink: /blog/8-bit_breadboard_CPU/oled_display/ 
+permalink: /projects/8-bit_breadboard_CPU/oled_display/
 --- 
 
 

@@ -7,7 +7,7 @@ date_child: "May 27, 2023"
 last_updated: "April 28, 2026"
 category: children
 parent: 8-bit_breadboard_CPU
-permalink: /blog/8-bit_breadboard_CPU/permanent_clock/
+permalink: /projects/8-bit_breadboard_CPU/permanent_clock/
 ---
 
 # Permanent Clock

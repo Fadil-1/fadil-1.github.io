@@ -10,15 +10,16 @@ permalink: /:categories/:year/:month/:day/:title/ # Structures projects in _post
 
 
 github: https://github.com/Fadil-1 
-linkedin: www.linkedin.com/in/fadil-isamotu-b2b0241a1
-youtube: https://www.youtube.com/@fadilisamotu9695
+linkedin: https://www.linkedin.com/in/fadil-isamotu-b2b0241a1
+youtube: https://www.youtube.com/@Fadilisamotu
 
 favicon: 376843.png
 # THEME SETTINGS
 navigation: # Navigation links
   - {name: 'Home', link: '/'}
-  - {name: 'Blog', link: '/blog'}
-  - {name: 'Contact', link: '/contact'}
+  - {name: 'Projects', link: '/projects/'}
+  - {name: 'Blog', link: '/blog/'}
+  - {name: 'Contact', link: '/contact/'}
 
 tagline: >
   Customize on line 29 under the config.yml file
